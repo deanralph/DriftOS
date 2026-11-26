@@ -43,12 +43,13 @@
   setInterval(drainInput, 40);
   function setupTerminal() {
     terminal?.dispose();
+    const theme = getComputedStyle(document.documentElement);
     terminal = new Terminal({
-      cursorBlink: true, fontFamily: "'DejaVu Sans Mono', ui-monospace, monospace",
-      fontSize: 13, lineHeight: 1.35, scrollback: 2000, screenReaderMode: true,
-      theme: {background: '#030906', foreground: '#e0ecdb', cursor: '#9ccc77', selectionBackground: '#385b45',
-        black: '#08120f', red: '#f0a49a', green: '#9ccc77', yellow: '#e8c47e', blue: '#94bccc', magenta: '#baa4ca', cyan: '#92c7b4', white: '#e0ecdb',
-        brightBlack: '#668552', brightRed: '#ffc0b5', brightGreen: '#c8e7aa', brightYellow: '#f6dba5', brightBlue: '#b0d8e8', brightMagenta: '#dac4ea', brightCyan: '#b0e4d1', brightWhite: '#f4fff0'}
+      cursorBlink: true, fontFamily: theme.getPropertyValue('--mono').trim(),
+      fontSize: 14, lineHeight: 1.35, scrollback: 2000, screenReaderMode: true,
+      theme: {background: theme.getPropertyValue('--ink').trim(), foreground: theme.getPropertyValue('--on-accent').trim(), cursor: '#fff8ed', selectionBackground: '#385c70',
+        black: '#243d39', red: '#f2a398', green: '#a5c6a8', yellow: '#e4bf82', blue: '#9dbfd3', magenta: '#c7b0c5', cyan: '#8fccc7', white: '#fff8ed',
+        brightBlack: '#b4b1a3', brightRed: '#ffc0b5', brightGreen: '#c6dfc2', brightYellow: '#f5dbb0', brightBlue: '#c2d9e7', brightMagenta: '#e0c9dc', brightCyan: '#b0e4df', brightWhite: '#fffaf1'}
     });
     fit = new FitAddon.FitAddon(); terminal.loadAddon(fit); terminal.open(screen);
     terminal.onData(data => {

@@ -6,7 +6,7 @@ An authenticated interactive terminal is implemented at `/terminal`: connect/dis
 
 Source: `/home/dean/Projects/DriftOS`. Local entry: `http://127.0.0.1:8090`. Health: `/health`. Requires Linux, Python 3, libpam, an eligible local non-root account and installed requirements. Reads the machine running the process; container deployment would report its visible environment rather than reliably describe the host.
 
-Design reference: `/home/dean/Projects/Driftstream/styleguide.html` and `css/driftstream.css`. The shared v0.2.0 stylesheet is copied unchanged to `static/driftstream.css`; app-specific CSS is separate.
+Current design reference: the attached DriftLab Design System v1.0. Versioned Core/Extended CSS is bundled unchanged; see the v0.8 section and `docs/design/driftlab-adoption.md`. The original DriftStream stylesheet is retained only as an unused compatibility asset.
 
 ## Firewall manager (v0.3)
 
@@ -59,3 +59,9 @@ LAN mode adds TCP 8090 allow rules for active UFW or firewalld, source-restricte
 ## Native application uninstall
 
 `deploy/uninstall.sh` stops/disables DriftOS and removes the installer-managed `/opt/driftos` application/virtualenv, native unit, private app environment and all three helper scripts/sudo grants. It keeps OS packages, native sharing services, share definitions/data/accounts/groups, job/share state, installer backups, custom systemd drop-ins and firewall rules. It backs up removed configuration/helper files privately before deletion and refuses unmarked application folders or mounted app subtrees. No real host uninstall has been executed by the agent.
+
+## DriftLab interface v0.8 — 26 November 2026
+
+The app now adopts the user-supplied DriftLab Design System 1.0: warm cream workspace/cards, petroleum teal instrument banner, restrained copper accent, sans UI and monospace technical readings, subtle card depth and 8px/5px card/control radii. The shared header carries one application title and `DRIFTOS / v0.8`; responsive horizontal navigation replaces the old sidebar. Promotional headlines and numbered metric markings were removed. Login, Overview, Applications, Terminal, Firewall, Files, Containers and Shares use the same surfaces and control language.
+
+Overview explicitly distinguishes loading/current/unavailable/stale states. Missing readings remain dashes, absent root storage is not represented as 0%, and refresh failures do not leave a “live” claim. Tables scroll within cards on narrow screens; keyboard skip/focus and labelled dialogs are retained or improved. The terminal remains a clipped dark technical screen within the warm interface. No host-management APIs, PAM/session/CSRF policy or privileged helpers changed. See `docs/design/driftlab-adoption.md` for mapping, source provenance and deviations; no complete accessibility compliance claim is made.

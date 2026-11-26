@@ -19,7 +19,11 @@
     for (const app of items) {
       const card = node('article', 'ds-panel app-card');
       const header = node('div', 'app-card-header');
-      header.append(node('span', 'app-icon', app.icon), node('span', 'ds-badge', app.installed === true ? 'INSTALLED' : app.installed === false ? 'NOT INSTALLED' : 'UNKNOWN'));
+      const icon = node('span', 'app-icon');
+      const destinations = {btop:'/', htop:'/', tmux:'/terminal', rsync:'/files', openssh:'/terminal', samba:'/shares'};
+      const outline = document.querySelector(`.workspace-nav a[href="${destinations[app.id] || '/apps'}"] svg`);
+      if (outline) icon.append(outline.cloneNode(true));
+      header.append(icon, node('span', 'ds-badge', app.installed === true ? 'INSTALLED' : app.installed === false ? 'NOT INSTALLED' : 'UNKNOWN'));
       card.append(header, node('span', 'ds-label', app.category), node('h2', '', app.name), node('p', 'app-description', app.description));
       if (app.note) card.append(node('p', 'app-package-note', app.note));
       const metadata = node('div', 'app-metadata');

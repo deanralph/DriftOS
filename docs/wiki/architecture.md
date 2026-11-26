@@ -6,7 +6,8 @@ Browser → Flask/Jinja application → psutil and Linux PAM. HTML renders on th
 | --- | --- |
 | `app.py` | Routes, PAM, sessions, CSRF, throttling, metric collection |
 | `templates/` | Login and dashboard Jinja templates |
-| `static/driftstream.css` | Unmodified shared DriftStream UI v0.2.0 |
+| `static/vendor/driftlab/1.0/` | Current unchanged DriftLab 1.0 Core/Extended styles |
+| `static/driftstream.css` | Legacy stylesheet retained for compatibility, no longer loaded |
 | `static/app.css`, `static/app.js` | Responsive layout and live dashboard |
 | `tests/test_app.py` | Authentication boundary and real metric tests |
 | `docs/wiki/` | Canonical local documentation |
@@ -58,7 +59,7 @@ Completed files are fsynced, atomically renamed using Linux RENAME_NOREPLACE, th
 
 ## Container runtime adapter
 
-`containers_service.py` invokes installed Docker/Podman CLIs with fixed argv, no shell and no sudo. `templates/containers.html` and `static/containers.js` implement the authenticated inventories and lifecycle controls using the existing DriftStream stylesheet. The sidebar version is v0.6.
+`containers_service.py` invokes installed Docker/Podman CLIs with fixed argv, no shell and no sudo. `templates/containers.html` and `static/containers.js` implement the authenticated inventories and lifecycle controls using the shared visual adapter. The current instrument-header interface version is v0.8.
 
 Docker explicitly selects `unix:///run/user/<uid>/docker.sock` when that path exists, otherwise `unix:///var/run/docker.sock`. Podman uses `--remote=false` and this account's local storage. A minimal subprocess environment includes account HOME/USER/LOGNAME, fixed PATH, locale and `/run/user/<uid>` as XDG_RUNTIME_DIR; service secrets and remote endpoint environment variables are not inherited. Native local user configuration can still affect runtime behavior. Separate runtime version checks probe connectivity. Inventory parsing supports Docker JSON lines and Podman JSON arrays, with case-insensitive field lookup and structured Podman port mappings. Responses expose an allowlist of display fields, not environment variables or full inspect data.
 
@@ -68,7 +69,7 @@ CLI format references: [Docker container ls](https://docs.docker.com/reference/c
 
 ## Share administration architecture
 
-`templates/shares.html` and `static/shares.js` reuse DriftStream panels, buttons, inputs and square dialogs. `shares_service.py` is the non-root subprocess bridge. `shares_backend.py` is a standalone Python-standard-library broker installed as `/usr/local/libexec/driftos-shares`, with Python isolated mode and no imports from writable project code. `deploy/install-shares-helper.sh` stages the root-owned copy, managed directories and exact sudo command rules. No new Python/npm dependencies are added. Sidebar version is v0.7.
+`templates/shares.html` and `static/shares.js` use the current DriftLab panels, controls and rounded native dialogs through the compatibility adapter. `shares_service.py` is the non-root subprocess bridge. `shares_backend.py` is a standalone Python-standard-library broker installed as `/usr/local/libexec/driftos-shares`, with Python isolated mode and no imports from writable project code. `deploy/install-shares-helper.sh` stages the root-owned copy, managed directories and exact sudo command rules. No new Python/npm dependencies are added. Current interface version is v0.8.
 
 Authenticated browser → Flask same-account/CSRF check → `sudo -n -- /usr/local/libexec/driftos-shares <report|share|user|start>` → fixed native commands. Request JSON is supplied on stdin and limited to 8192 bytes. Passwords only pass to `smbpasswd -s -a` through stdin; they never appear in argv, broker output, persistent state or job logs. Password input is cleared in the browser on submission/close. The bridge uses a minimal environment and a 90-second timeout; native commands default to 15 seconds, service start to 30. Operations are synchronous and never automatically retried.
 
@@ -105,3 +106,11 @@ Client defaults: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`. Repeat `--lan-
 The uninstaller holds `/run/driftos-installer/lock` plus app/firewall/share broker locks before service teardown. A tracked package/helper job in progress causes refusal; it does not kill a package transaction. These coordination files are retained to avoid unlinking a live lock and allowing a second process to lock a replacement inode. It stops/disables the unit, backs up existing unit/env/helpers/sudo grants under `/var/backups/driftos/uninstall-*`, revokes the grants, removes marked source/venv and named files, reloads systemd and clears failed state. Service stop/disable errors prevent file removal. Missing/already-removed files are tolerated. A private `REMOVED.json` records targeted paths and retention, without credential contents.
 
 No package manager, firewall mutation, user/group removal, share unexport or native sharing-daemon stop is invoked. Existing active services/shares and user data remain operational under their native configurations. This is targeted app cleanup, not a transaction over hosted workloads. Live systemd/root removal is unverified; filesystem and shell command behavior is covered by isolated fixtures.
+
+## Versioned design assets and adapter
+
+`static/vendor/driftlab/1.0/core.css` and `extended.css` are byte-identical copies from the supplied ZIP (archive SHA-256 `a38e181eb0ecc275dd472c9bfdf8824771483424f2bfd383b9105b0756978cac`). Core/Extended stay unchanged; `static/app.css` aliases legacy `--ds-*` tokens and adapts the existing `ds-*` dynamic markup to shared colours, type, spacing, surfaces and controls. Templates share `base.html`'s instrument banner, `workspace.html`'s horizontal navigation and `icons.html`'s original local outline SVGs; dynamic app cards reuse those SVGs. No new rendering library or external icon request is introduced.
+
+The kit has no font binaries. The optional font stylesheet is intentionally not loaded, preventing 404/network requests; Core's system sans/monospace fallbacks render offline. The kit's demo JavaScript is not used, because existing feature handlers own native dialogs. The wordmark currently links to the local overview because no central DriftLab directory URL was supplied. The terminal uses existing xterm with the shared ink/cream palette plus specialist light ANSI colours. Old `static/driftstream.css` remains available for compatibility but is not loaded by the app.
+
+`static/app.js` now records whether any successful sample was rendered, labels refresh failure as stale versus first-sample unavailable, and hides unknown initial progress after a failed request. Root-mount absence no longer becomes a zero bar. No API/schema/process/privilege behavior changed. All stylesheets/scripts remain self-hosted under the existing CSP; no inline script permission was added. The application's twelve-column layout and nested grids stack at narrow breakpoints, while technical tables retain width inside focusable named overflow regions. Source/design decisions and reusable-component proposals are documented in `docs/design/driftlab-adoption.md`.

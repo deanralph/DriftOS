@@ -1,6 +1,6 @@
 # DriftOS
 
-A Linux server overview built with the DriftStream UI v0.2.0 shared stylesheet and style guide. Live CPU, RAM, uptime and mounted-drive capacity behind Linux PAM sign-in, plus an interactive browser terminal using xterm.js and Linux PTYs. A firewall manager detects UFW/firewalld/nftables/iptables, reports rules/status and supports UFW/firewalld on/off control after administrator setup. A curated app library detects the native apt/dnf/yum/pacman installer and offers six tools with installed status and background installation jobs after separate administrator setup.
+A Linux server management app styled with the DriftLab Design System v1.0: warm cream surfaces, petroleum teal, an instrument banner and readable technical data. Live CPU, RAM, uptime and mounted-drive capacity behind Linux PAM sign-in, plus an interactive browser terminal using xterm.js and Linux PTYs. A firewall manager detects UFW/firewalld/nftables/iptables, reports rules/status and supports UFW/firewalld on/off control after administrator setup. A curated app library detects the native apt/dnf/yum/pacman installer and offers six tools with installed status and background installation jobs after separate administrator setup.
 
 ## Local start
 
@@ -112,3 +112,9 @@ Preview with `bash deploy/uninstall.sh --plan`. To stop/remove the native DriftO
 ```
 
 This removes the service, `/opt/driftos` including its virtualenv, private app environment, helper scripts and sudo grants. Package-manager packages stay installed. Shared data/definitions/users/groups, native services, job/share state, custom systemd drop-ins, backups and firewall rules are preserved. A private config/helper recovery backup is created first. Active tracked package/helper jobs and unmarked/mounted app folders block removal. See [Deployment](docs/wiki/deployment.md) and [Recovery](docs/wiki/data-and-recovery.md). The script has isolated tests; it has not been run as a live privileged uninstall.
+
+## DriftLab interface v0.8
+
+The attached DriftLab 1.0 design system is bundled locally under `static/vendor/driftlab/1.0`. Core/Extended CSS is unchanged; `static/app.css` adapts existing components and feature layouts. All screens share the full-width banner and responsive navigation, 44px controls, named scrollable tables and native dialogs. No remote fonts/frameworks are required; the supplied kit had no font binaries, so offline fallbacks are used. Overview distinguishes current, unavailable and stale readings instead of presenting missing values as zero.
+
+See [design adoption](docs/design/driftlab-adoption.md) for philosophy, component mapping, intentional adaptations, source hashes and accessibility limits. Existing API/authentication/permissions and installer options are unchanged. Deploy the updated source/assets together and restart DriftOS; no privilege-helper reinstall is needed for this visual-only change.

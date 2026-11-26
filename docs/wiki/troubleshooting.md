@@ -139,3 +139,14 @@ Login redirects or terminal Origin failures after switching from HTTPS may indic
 - **Shares/users or firewall rules remain:** intentional retention. Package-manager packages, SMB/NFS service/configuration, share data/identities, job/share state, custom drop-ins, backups and native firewall rules are not purged. Review those independently if retiring the whole server/workload. Never assume uninstall revokes native SMB/NFS access.
 
 No real privileged uninstall was run during development; root/systemd and target-host acceptance remain unverified.
+
+## DriftLab interface
+
+- **Old green/sidebar theme after upgrade:** deploy updated templates, app stylesheet/scripts and `static/vendor/driftlab/1.0` together, restart DriftOS and refresh cached assets. `static/driftstream.css` remains available but should no longer be linked in the app's base template.
+- **Fonts look different from the kit description:** no font binaries were provided, so offline system sans/monospace fallbacks are expected. There should be no attempted missing WOFF2 or external CDN request. A licensed local font installation would be a separate asset update.
+- **Wide table on a phone:** intentional technical-column preservation. Scroll inside the table's named region rather than the whole page; navigation/cards stack. Avoid overriding its min-width or restoring global wrapping that splits identifiers into single characters.
+- **Unavailable versus stale readings:** no successful sample means unavailable/dashes, while a later refresh failure preserves old values with a stale label. Check the server/API and last sample time; no “live” heading should imply freshness after a failure.
+- **Brand link goes to Overview:** no central DriftLab directory URL was supplied; the local target preserves independent/offline operation. No external home address is invented.
+- **Wiki documentation not updated remotely:** local records show two `No route to host` failures on 26 November. Once the service is reachable, read/reconcile current pages and publish with optimistic version checks; do not blindly overwrite remote edits.
+
+Existing operational/authentication/permission troubleshooting remains applicable. The visual update does not install fonts/packages or alter host security settings.

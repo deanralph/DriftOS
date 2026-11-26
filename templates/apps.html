@@ -1,7 +1,7 @@
 {% extends 'workspace.html' %}{% set active_page = 'apps' %}{% set page_title = 'Applications' %}
 {% block workspace_content %}
-<main class="dashboard apps-page">
-  <div class="page-heading"><h1>App library<span class="brand-dot">.</span></h1><button id="apps-refresh" class="ds-button ds-button--secondary ds-button--compact" type="button">↻ Refresh</button></div>
+<main id="main" tabindex="-1" class="dashboard apps-page">
+  <div class="page-heading"><h2 class="page-title">App library</h2><button id="apps-refresh" class="ds-button ds-button--secondary ds-button--compact" type="button">↻ Refresh</button></div>
   <div id="apps-notice" class="ds-notice" role="status">Detecting the operating system and installed packages…</div>
   <section class="ds-panel apps-host"><div><span class="ds-label">OPERATING SYSTEM</span><h2 id="apps-os">Detecting…</h2></div><div><span class="ds-label">PACKAGE MANAGER</span><strong id="apps-manager">—</strong></div><div><span class="ds-label">INSTALLED</span><strong id="apps-installed">—</strong></div></section>
   <section id="apps-setup" class="ds-panel firewall-setup" hidden><h2>Administrator setup required</h2><p>Run this once in a server terminal to allow installation of the tools listed here, then refresh. Setup does not install packages or start services.</p><pre id="apps-setup-command" class="ds-code"></pre></section>

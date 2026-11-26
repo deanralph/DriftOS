@@ -8,7 +8,7 @@
 
 Sizes use binary units (KiB, MiB, GiB, TiB). CPU usage samples a 0.2-second interval; load averages are the OS's 1/5/15-minute values. Memory used is total minus available, so reclaimable cache is treated as available. Root storage describes `/`; other mounted filesystems appear in the volume table. Mount rows can share the same backing device and are not summed as independent disks. Inaccessible mounts are omitted. Unmounted disks and SMART health are not provided.
 
-A disconnected banner means the last values may be stale. An expired session sends you back to login. Five login attempts in five minutes block further attempts until the rolling window clears; successful attempts also count. Applications and Terminal are available from the sidebar.
+A disconnected banner means the last values may be stale. An expired session sends you back to login. Five login attempts in five minutes block further attempts until the rolling window clears; successful attempts also count. Applications and Terminal are available from the main navigation.
 
 ## Interactive terminal
 
@@ -20,7 +20,7 @@ A disconnected banner means the last values may be stale. An expired session sen
 
 Only one terminal can be open for a given login, including across tabs. Another independent login can open a separate shell, up to four globally. There is no automatic reconnection or session persistence across navigation. Closing/leaving the page ends the socket and initiates cleanup. An outage may delay detection until WebSocket/TCP liveness detects it; reload/sign in again if connection fails. Never assume disconnect rolled back a command. Idle timeout tracks keyboard input, so a long-running command without keyboard interaction also ends after 15 minutes.
 
-The terminal canvas is fitted to an unpadded inner container; the surrounding stage supplies spacing and clips rendering above the status bar. The sidebar keeps navigation and its version label without promotional text.
+The terminal canvas is fitted to an unpadded inner container; the surrounding stage supplies spacing and clips rendering above the status bar. The shared instrument banner and navigation provide application/version context without promotional text.
 
 ## Firewall
 
@@ -60,7 +60,7 @@ Menu items now show names/icons without numbering. Files needs no administrator 
 
 ## Containers
 
-1. Sign in and choose **Containers** in the sidebar. Detection reports each runtime as connected, unavailable or not installed.
+1. Sign in and choose **Containers** in the main navigation. Detection reports each runtime as connected, unavailable or not installed.
 2. Choose a connected Docker/Podman runtime. Containers includes stopped containers and shows running/other-state counts; Images, Volumes and Networks provide separate read-only inventories.
 3. Search filters the current inventory. Refresh probes runtime connectivity again and reloads the active inventory; updates are manual, not periodic.
 4. Use Start for created/stopped/exited containers or Stop/Restart for running containers. Confirm the named container and runtime in the dialog. Controls are unavailable while an operation runs. Other states offer logs only.
@@ -104,3 +104,9 @@ Use the installer's `--lan` option and open `http://SERVER_LAN_IP:8090`. Select 
 Preview `bash deploy/uninstall.sh --plan`, then run the published download-and-run command in Deployment on the server. It stops the dashboard service and removes its application/venv, private environment, native unit and helper permissions, without uninstalling package-manager packages. Share data/users/definitions, native SMB/NFS services, job/share metadata, custom drop-ins and backups stay. Firewall rules also stay for explicit review because earlier installers did not record their exclusive ownership.
 
 Close active terminal work and let application installation jobs/helper operations finish first; broker locks prevent removal during those operations. A failed service stop prevents file removal. A marked app folder is required for recursive cleanup; manual installs and mounted subtrees require review. Configuration backup location is printed. Uninstall removes this management UI, not the retained services it previously managed.
+
+## DriftLab navigation and reading states
+
+The full-width DriftLab banner identifies DriftOS once; the navigation directly below it provides Overview, Applications, Terminal, Firewall, Files, Containers and Shares. On narrow screens navigation wraps and cards stack. Tables retain readable technical columns and scroll inside their named, keyboard-focusable regions. Skip to content is the first keyboard target; controls have visible focus and generally a 44px minimum height. Native dialogs remain labelled and can be dismissed with Escape when an operation is not busy.
+
+Overview's successful sample shows readings/units and update time; automatic sampling remains every five seconds. A failed first read shows **Unavailable**, dashes and no unknown progress fill. A later refresh failure retains the last values/time with **Stale data** and **Last sample · refresh failed**. A missing root mount does not imply zero use. Never treat a stale display as a confirmed current measurement. The terminal uses a dark technical screen inside the warm card; its existing connect/disconnect/keyboard workflows are unchanged. No new settings or mandatory tours were added.
